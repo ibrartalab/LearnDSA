@@ -11,8 +11,18 @@ public class MergeSort {
         2. Conquer: Solve the smaller problems.
         3. Combine: Combine their results to solve the original problem.
          */
-        int[] nums = {12, 7, 9, 3, 15, 4};
-        sort(nums);
+        int[] nums1 = {12, 7, 9, 3, 15, 4};
+        sort(nums1);
+        int[] nums2 = {8,3,5,4,7,6,1,2};
+        sort(nums2);
+        int[] nums3 = {5,5,2,2,1};
+        sort(nums3);
+        int[] nums4 = {-8,-3,-12,-5};
+        sort(nums4);
+        int[] nums5 = {1};
+        sort(nums5);
+        int[] nums6 = {};
+        sort(nums6);
     }
     // This is a public facing method, although we make it private for now
     // but you could make it public so others can simply call it and pass array of nums.
