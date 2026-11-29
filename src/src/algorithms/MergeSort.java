@@ -13,16 +13,22 @@ public class MergeSort {
          */
         int[] nums1 = {12, 7, 9, 3, 15, 4};
         sort(nums1);
+        print(nums1);
         int[] nums2 = {8,3,5,4,7,6,1,2};
         sort(nums2);
+        print(nums2);
         int[] nums3 = {5,5,2,2,1};
         sort(nums3);
+        print(nums3);
         int[] nums4 = {-8,-3,-12,-5};
         sort(nums4);
+        print(nums4);
         int[] nums5 = {1};
         sort(nums5);
+        print(nums5);
         int[] nums6 = {};
         sort(nums6);
+        print(nums6);
     }
     // This is a public facing method, although we make it private for now
     // but you could make it public so others can simply call it and pass array of nums.
@@ -34,8 +40,6 @@ public class MergeSort {
         // call the merge sort method to handle all the rest of the stuffs
         // dividing and merging all the subarrays together.
         mSort(nums,left,right);
-        // this is a helper method which print the final output(sorted version)
-        print(nums);
     }
     // This is the first step of the mergesort algorithm, which takes the input
     // array and the initials pointers left and right, to divide the arrays recursively
