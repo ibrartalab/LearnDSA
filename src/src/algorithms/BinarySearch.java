@@ -10,6 +10,15 @@ public class BinarySearch {
         int[] nums = {2, 5, 8, 12, 16, 23, 38, 45, 56, 72};
         int target = 16;
         System.out.println(search(nums,target));
+
+        // Extra test cases
+        System.out.println(search(new int[]{2,5,8,12,16,23,38},23));
+        System.out.println(search(new int[]{2,5,8,12,16,23,38},2));
+        System.out.println(search(new int[]{2,5,8,12,16,23,38},38));
+        System.out.println(search(new int[]{2,5,8,12,16,23,38},10));
+        System.out.println(search(new int[]{5},5));
+        System.out.println(search(new int[]{5},10));
+        System.out.println(search(new int[]{},5));
     }
     // Its takes two params int[] array(nums) and int target
     private static int search(int[] nums,int target){
@@ -29,9 +38,9 @@ public class BinarySearch {
             // if the element on mid is lesser than move the left pointer ahead, else then
             // move the right pointer one backward.
             if(nums[mid] < target){
-                left++;
+                left = mid + 1;
             }else {
-                right--;
+                right = mid - 1;
             }
         }
         // if there is no such element equals to target then return -1
