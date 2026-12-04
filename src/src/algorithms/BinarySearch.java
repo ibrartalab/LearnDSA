@@ -19,6 +19,10 @@ public class BinarySearch {
         System.out.println(search(new int[]{5},5));
         System.out.println(search(new int[]{5},10));
         System.out.println(search(new int[]{},5));
+        // Testing recursive binary search
+        int[] nums2 = {2, 5, 8, 12, 16, 23, 38, 45, 56, 72};
+        int target2 = 16;
+        System.out.println(recursiveSearch(nums2,target2,0,nums2.length-1));
     }
     // Its takes two params int[] array(nums) and int target
     private static int search(int[] nums,int target){
@@ -45,5 +49,17 @@ public class BinarySearch {
         }
         // if there is no such element equals to target then return -1
         return -1;
+    }
+    // The recursive version of the BinarySearch algorithm
+    private static int recursiveSearch(int[] nums,int target,int left,int right){
+        // Base case
+        if(left > right) return - 1;
+        // get the middle index to find the middle element
+        int mid = left + (right-left)/2;
+        if(nums[mid] == target) return mid;
+        if(nums[mid] < target){
+            recursiveSearch(nums,target,mid+1,right);
+        }
+        return recursiveSearch(nums,target,left,mid-1);
     }
 }
