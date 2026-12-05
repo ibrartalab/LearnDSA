@@ -10,8 +10,13 @@ public class FindOccurrences {
         int[] nums = {2,4,4,4,4,7,9,12};
         int target = 4;
         // Expected output: first 1 and last 4
-        System.out.println(findFirst(nums,target));
-        System.out.println(findLast(nums,target));
+//        System.out.println(findFirst(nums,target));
+//        System.out.println(findLast(nums,target));
+//        System.out.println(countOccurrences(nums,target));
+        System.out.println(countOccurrences(new int[]{1,2,2,2,2,3,4,5,5},2));//4
+        System.out.println(countOccurrences(new int[]{5,5,5,5},5));//4
+        System.out.println(countOccurrences(new int[]{1,2,3,4,5},3));//1
+        System.out.println(countOccurrences(new int[]{1,2,3,4,5},8));//0
     }
     // Find the first occurrence
     private static int findFirst(int[] nums,int target){
@@ -48,5 +53,11 @@ public class FindOccurrences {
             }
         }
         return answer;
+    }
+    // Count the total occurrences of the target
+    private static int countOccurrences(int[] nums,int target){
+        int first = findFirst(nums,target);
+        int last = findLast(nums,target);
+        return first == -1 ? 0 : last - first + 1;
     }
 }
